@@ -9,18 +9,40 @@
 <body>
     <div id="app">
     <h1>{{ message }}</h1>
-    </div>
+    <ul>
+        <li v-for="lesson in lessons">
+            {{lesson.topic}}, {{lesson.location}}, £{{lesson.price}}, {{lesson.space}} spaces
+        </li>
+    </ul>
+</div>
 
  <script type="module">
-    const {createApp} = Vue
-    const myApp = createApp({
-        data() {
-            return {
-                message: 'After School Lessons'
-            }
+const BASE_URL = "http://localhost:3000";
+const {createApp} = Vue
+const myApp = createApp({
+    data() {
+        return {
+            message: 'After School Lessons',
+            lessons: []
         }
-    })
-    myApp.mount('#app')
+    },
+    created() {
+        this.fetchData();
+    },
+    
+    methods: {
+        async fetchData() {
+            const url = BASE_URL + "/lessons";
+            let response = await (fetch (url));
+            this.lessons = await response.json();
+        },
+        
+        imageAddress(lesson) {
+    return BASE_URL + "/images/" + lesson.image;
+        }
+    }
+})
+myApp.mount('#app')
 </script>
     
 </body>
