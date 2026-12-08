@@ -20,10 +20,17 @@
 </head>
 
 <body>
-    <div id="app">
+    <div id ="app">
         <h1>{{ message }}</h1>
 
-        <div class="lessons">
+        <button v-on:click = "toggleCart" v-bind:disabled = "cart.length === 0">
+            Cart ({{cart.length}})
+        </button>
+    
+
+        <div class="lessons"
+        v-if = "showLessons">
+        
             <div class="lesson-card" v-for="lesson in lessons">
                 <img v-bind:src="imageAddress(lesson)">
                 <h2>{{lesson.topic}}</h2>
@@ -36,10 +43,17 @@
                 v-bind:disabled = "!canAddToCart(lesson)"
                 >Add to Cart
                 </button>
-                
+
             </div>
         </div>
+
+        <div v-else>
+        <h2>
+            Shopping Cart
+        </h2>
     </div>
+
+</div>
 
     <script type="module">
         const BASE_URL = "http://localhost:3000";
@@ -49,7 +63,8 @@
                 return {
                     message: 'After School Lessons',
                     lessons: [],
-                    cart: []
+                    cart: [],
+                    showLessons: true
                 }
             },
             created() {
@@ -72,6 +87,10 @@
 
                 canAddToCart(lesson) {
                     return lesson.space > 0;
+                },
+
+                toggleCart() {
+                    this.showLessons = this.showLessons ? false : true;
                 }
             }
         })
