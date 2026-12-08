@@ -51,8 +51,18 @@
         <h2>
             Shopping Cart
         </h2>
-    </div>
 
+        <div v-for="lesson in lessons">
+        <div v-if="cartCount(lesson) > 0">
+            <p>{{lesson.topic}} ({{lesson.location}}):
+               {{cartCount(lesson)}} × £{{lesson.price}}</p>
+            <button v-on:click="removeFromCart(lesson)">
+                Remove
+            </button>
+        
+           </div>
+        </div>
+</div>
 </div>
 
     <script type="module">
@@ -91,6 +101,29 @@
 
                 toggleCart() {
                     this.showLessons = this.showLessons ? false : true;
+                },
+
+                cartCount(lesson) {
+                    let count = 0;
+                    for (let id of this.cart) 
+                    {
+                        if (id === lesson._id)
+                        {
+                            count = count + 1;
+                        }
+                    }
+                    return count;
+                },
+
+                removeFromCart(lesson) {
+                    let index = this.cart.indexOf(lesson._id);
+                    this.cart.splice(index, 1);
+                    lesson.space = lesson.space + 1;
+                    
+                    if (this.cart.length === 0) 
+                    {
+                        this.showLessons = true;
+                    }
                 }
             }
         })
