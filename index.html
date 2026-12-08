@@ -31,6 +31,12 @@
                 <p>Location: {{lesson.location}}</p>
                 <p>Price: £{{lesson.price}}</p>
                 <p>Spaces: {{lesson.space}}</p>
+
+                <button v-on:click = "addToCart(lesson)" 
+                v-bind:disabled = "!canAddToCart(lesson)"
+                >Add to Cart
+                </button>
+                
             </div>
         </div>
     </div>
@@ -42,7 +48,8 @@
             data() {
                 return {
                     message: 'After School Lessons',
-                    lessons: []
+                    lessons: [],
+                    cart: []
                 }
             },
             created() {
@@ -56,6 +63,15 @@
                 },
                 imageAddress(lesson) {
                     return BASE_URL + "/images/" + lesson.image;
+                },
+
+                addToCart(lesson) {
+                    this.cart.push(lesson._id);
+                    lesson.space = lesson.space - 1;
+                },
+
+                canAddToCart(lesson) {
+                    return lesson.space > 0;
                 }
             }
         })
