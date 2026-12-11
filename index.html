@@ -22,6 +22,7 @@
 <body>
     <div id ="app">
         <h1>{{ message }}</h1>
+        <p>{{ orderMessage }}</p>
 
         <button v-on:click = "toggleCart" v-bind:disabled = "cart.length === 0">
             Cart ({{cart.length}})
@@ -61,8 +62,15 @@
             </button>
         
            </div>
+           
         </div>
-</div>
+
+        <h3>Checkout</h3>
+           <p>Name: <input v-model="order.name"></p>
+           <p>Phone: <input v-model="order.phone"></p>
+           <button v-on:click="checkout" v-bind:disabled="!canCheckout">Checkout</button>
+
+    </div>
 </div>
 
     <script type="module">
@@ -74,9 +82,13 @@
                     message: 'After School Lessons',
                     lessons: [],
                     cart: [],
-                    showLessons: true
+                    showLessons: true,
+                    order: { name: "", phone: "" },
+                    orderMessage: ""
                 }
+
             },
+
             created() {
                 this.fetchData();
             },
@@ -124,9 +136,20 @@
                     {
                         this.showLessons = true;
                     }
+                },
+
+            },
+
+            computed: {
+                canCheckout() {
+                    let nameIsValid = /^[A-Za-z ]+$/.test(this.order.name);
+                    let phoneIsValid = /^[0-9]+$/.test(this.order.phone);
+                    return nameIsValid && phoneIsValid;
                 }
             }
+
         })
+
         myApp.mount('#app')
     </script>
 
