@@ -46,7 +46,27 @@
 
         <div class="lessons" v-if="showLessons">
 
-            <div class="lesson-card" v-for="lesson in lessons">
+            <p style="width: 100%;">
+
+                Sort by:
+                <select v-model="sortAttribute">
+
+                    <option value="subject">Subject</option>
+                    <option value="location">Location</option>
+                    <option value="price">Price</option>
+                    <option value="space">Spaces</option>
+
+                </select>
+
+                <select v-model="sortOrder">
+
+                    <option value="ascending">Ascending</option>
+                    <option value="descending">Descending</option>
+                </select>
+
+            </p>
+
+            <div class="lesson-card" v-for="lesson in sortedLessons">
                 <img v-bind:src="imageAddress(lesson)">
                 <h2>{{lesson.topic}}</h2>
                 <p>Subject: {{lesson.subject}}</p>
@@ -96,7 +116,9 @@
                     cart: [],
                     showLessons: true,
                     order: { name: "", phone: "" },
-                    orderMessage: ""
+                    orderMessage: "",
+                    sortAttribute: "subject",
+                    sortOrder: "ascending"
                 }
 
             },
@@ -198,6 +220,16 @@
                     let nameIsValid = /^[A-Za-z ]+$/.test(this.order.name);
                     let phoneIsValid = /^[0-9]+$/.test(this.order.phone);
                     return nameIsValid && phoneIsValid;
+                },
+                sortedLessons() {
+                    let attribute = this.sortAttribute;
+                    let direction = this.sortOrder === "ascending" ? 1 : -1;
+                    function compare(a, b) {
+                        if (a[attribute] > b[attribute]) return 1 * direction;
+                        if (a[attribute] < b[attribute]) return -1 * direction;
+                        return 0;
+                    }
+                    return this.lessons.slice().sort(compare);
                 }
             }
 
